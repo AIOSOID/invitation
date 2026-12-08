@@ -15,7 +15,7 @@ window.RoyalWedding.AudioEngine = (function () {
     return ctx;
   }
 
-  function startMusic() {
+function startMusic() {
     const cfg = (window.WEDDING_CONFIG && window.WEDDING_CONFIG.audio) || {};
     const vol = typeof cfg.defaultVolume === "number" ? cfg.defaultVolume : 0.36;
 
@@ -23,15 +23,25 @@ window.RoyalWedding.AudioEngine = (function () {
       if (!customAudio) {
         customAudio = new Audio(cfg.customMusicUrl);
         customAudio.loop = true;
+        customAudio.preload = "auto";
         customAudio.volume = vol;
       }
-      customAudio.play().catch(function () {});
+      const playPromise = customAudio.play();
+      if (playPromise !== undefined) {
+        return playPromise.then(function () {
+          musicEnabled = true;
+          return true;
+        }).catch(function () {
+          musicEnabled = false;
+          return false;
+        });
+      }
       musicEnabled = true;
-      return;
+      return Promise.resolve(true);
     }
 
     const c = ensureCtx();
-    if (!c) return;
+    if (!c) return Promise.resolve(false);
     stopDrone();
 
     const master = c.createGain();
@@ -67,6 +77,7 @@ window.RoyalWedding.AudioEngine = (function () {
 
     drone = { master: master, oscs: oscs, lfo: lfo };
     musicEnabled = true;
+    return Promise.resolve(true);
   }
 
   function stopDrone() {
