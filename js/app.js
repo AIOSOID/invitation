@@ -210,15 +210,32 @@ window.RoyalWedding.App = (function () {
       });
     }
 
-    function autoStartMusic() {
-      if (!userToggledMusic && !window.RoyalWedding.AudioEngine.isMusicEnabled()) {
-        window.RoyalWedding.AudioEngine.startMusic();
+    function autoStartMusic(e) {
+      if (userToggledMusic || (e.target && e.target.closest("#btn-music"))) return;
+      if (window.RoyalWedding.AudioEngine.isMusicEnabled()) {
+        cleanupAutoStart();
+        return;
       }
-      document.removeEventListener("pointerdown", autoStartMusic);
-      document.removeEventListener("keydown", autoStartMusic);
+      Promise.resolve(window.RoyalWedding.AudioEngine.startMusic()).then(function (started) {
+        if (started) {
+          cleanupAutoStart();
+          if (musicBtn) {
+            musicBtn.classList.add("active");
+            musicBtn.setAttribute("aria-pressed", "true");
+          }
+        }
+      });
     }
-    document.addEventListener("pointerdown", autoStartMusic, { once: true });
-    document.addEventListener("keydown", autoStartMusic, { once: true });
+
+    function cleanupAutoStart() {
+      document.removeEventListener("click", autoStartMusic, true);
+      document.removeEventListener("touchend", autoStartMusic, true);
+      document.removeEventListener("keydown", autoStartMusic, true);
+    }
+
+    document.addEventListener("click", autoStartMusic, true);
+    document.addEventListener("touchend", autoStartMusic, true);
+    document.addEventListener("keydown", autoStartMusic, true);
 
     const copyBtn = document.getElementById("btn-copy-address");
     if (copyBtn) copyBtn.addEventListener("click", copyAddress);
