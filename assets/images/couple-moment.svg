@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7dfd4"/>
+      <stop offset="55%" stop-color="#f3c5b8"/>
+      <stop offset="100%" stop-color="#7c283e"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="48%" r="36%">
+      <stop offset="0%" stop-color="#fff8e0" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f3c5b8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="360" height="440" fill="url(#sky)"/>
+  <circle cx="180" cy="215" r="118" fill="url(#sun)"/>
+  <!-- Palace Arch Silhouette -->
+  <path d="M0,440 L0,330 Q90,300 180,330 Q270,300 360,330 L360,440 Z" fill="#460c1d" opacity="0.22"/>
+  <!-- Groom Silhouette -->
+  <g fill="#2e0a15">
+    <circle cx="154" cy="214" r="18"/>
+    <path d="M126,370 L132,244 Q154,232 174,246 L178,370 Z"/>
+  </g>
+  <!-- Bride Silhouette -->
+  <g fill="#460d1e">
+    <circle cx="204" cy="222" r="16"/>
+    <path d="M176,370 L186,250 Q204,240 220,252 L242,370 Z"/>
+  </g>
+  <!-- Joined Hands Glow -->
+  <circle cx="180" cy="285" r="16" fill="#fae5a5" opacity="0.35"/>
+</svg>

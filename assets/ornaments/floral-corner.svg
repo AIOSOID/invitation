@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <radialGradient id="petal1" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fff5f7"/>
+      <stop offset="55%" stop-color="#f3c1cc"/>
+      <stop offset="100%" stop-color="#d68297"/>
+    </radialGradient>
+    <radialGradient id="petal2" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fff8eb"/>
+      <stop offset="65%" stop-color="#eed092"/>
+      <stop offset="100%" stop-color="#c89d3c"/>
+    </radialGradient>
+  </defs>
+  <!-- Delicate leaves -->
+  <g fill="#8ea885" opacity="0.45">
+    <path d="M18,125 C45,105 72,112 88,136 C60,145 36,142 18,125 Z"/>
+    <path d="M115,24 C102,52 108,78 130,94 C142,68 138,42 115,24 Z"/>
+    <path d="M55,168 C78,150 104,154 118,176 C92,184 72,182 55,168 Z"/>
+    <path d="M162,48 C144,72 146,96 168,112 C180,88 180,66 162,48 Z"/>
+  </g>
+  <!-- Watercolor Rose 1 -->
+  <g transform="translate(54,54)">
+    <circle r="38" fill="url(#petal1)" opacity="0.72"/>
+    <path d="M-22,-8 C-14,-28 18,-28 24,-4 C28,16 6,28 -14,20 C-28,14 -28,-2 -22,-8 Z" fill="#e69db0" opacity="0.65"/>
+    <path d="M-12,-4 C-6,-16 12,-14 14,0 C16,10 2,16 -8,10 C-14,6 -16,0 -12,-4 Z" fill="#c96f86" opacity="0.55"/>
+    <circle r="5" fill="url(#petal2)"/>
+  </g>
+  <!-- Gold Blossom -->
+  <g transform="translate(114,34)" opacity="0.8">
+    <circle r="18" fill="url(#petal2)" opacity="0.65"/>
+    <circle r="7" fill="#fff5d6"/>
+  </g>
+  <!-- Soft Pink Bud -->
+  <g transform="translate(32,116)" opacity="0.78">
+    <circle r="20" fill="url(#petal1)"/>
+    <circle r="6" fill="#fff5d6"/>
+  </g>
+  <!-- Gold Filigree Stem -->
+  <path d="M12,175 Q48,125 82,82 T185,18" stroke="#c89d3c" stroke-width="1.2" opacity="0.55" fill="none"/>
+  <circle cx="152" cy="36" r="3" fill="#d8ae48" opacity="0.7"/>
+  <circle cx="42" cy="148" r="2.5" fill="#d8ae48" opacity="0.7"/>
+</svg>

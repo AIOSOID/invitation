@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440">
+  <defs>
+    <radialGradient id="bgB" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#7c1a36"/>
+      <stop offset="65%" stop-color="#450a1c"/>
+      <stop offset="100%" stop-color="#22040d"/>
+    </radialGradient>
+    <linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1be"/>
+      <stop offset="50%" stop-color="#d8ae48"/>
+      <stop offset="100%" stop-color="#8c6218"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="440" fill="url(#bgB)"/>
+  <circle cx="180" cy="175" r="92" fill="#f2d07b" opacity="0.1"/>
+  <!-- Veil / Dupatta -->
+  <path d="M104,195 Q110,98 180,94 Q250,98 256,195 L292,410 Q180,432 68,410 Z" fill="#921931" stroke="url(#goldB)" stroke-width="2.5"/>
+  <!-- Lehenga Blouse -->
+  <path d="M96,420 C104,330 136,296 180,296 C224,296 256,330 264,420 Z" fill="#5e0d24" stroke="url(#goldB)" stroke-width="2.5"/>
+  <!-- Neck -->
+  <rect x="163" y="250" width="34" height="50" rx="14" fill="#e6b896"/>
+  <!-- Bridal Necklace -->
+  <path d="M142,294 Q180,330 218,294" fill="none" stroke="url(#goldB)" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="180" cy="316" r="6.5" fill="#fff1be"/>
+  <!-- Face -->
+  <ellipse cx="180" cy="192" rx="44" ry="56" fill="#ecc2a1"/>
+  <!-- Hair & Maang Tikka -->
+  <path d="M135,188 C135,138 225,138 225,188 C216,154 144,154 135,188 Z" fill="#231214"/>
+  <line x1="180" y1="138" x2="180" y2="162" stroke="url(#goldB)" stroke-width="2.2"/>
+  <circle cx="180" cy="165" r="5.5" fill="url(#goldB)"/>
+  <circle cx="180" cy="180" r="3.2" fill="#a81428"/>
+  <!-- Eyes & Smile -->
+  <path d="M156,192 Q164,187 172,192" fill="none" stroke="#36181c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M188,192 Q196,187 204,192" fill="none" stroke="#36181c" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M169,220 Q180,228 191,220" fill="none" stroke="#9e2a3b" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Jhumka Earrings -->
+  <circle cx="134" cy="212" r="5.5" fill="url(#goldB)"/>
+  <circle cx="226" cy="212" r="5.5" fill="url(#goldB)"/>
+</svg>

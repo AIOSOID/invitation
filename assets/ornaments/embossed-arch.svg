@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 540" fill="none">
+  <defs>
+    <linearGradient id="archGold" x1="0" y1="0" x2="360" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7e3a3"/>
+      <stop offset="50%" stop-color="#c89d3c"/>
+      <stop offset="100%" stop-color="#966c1d"/>
+    </linearGradient>
+  </defs>
+  <path d="M26,516 L26,180 C26,105 90,54 180,22 C270,54 334,105 334,180 L334,516 Z"
+        stroke="url(#archGold)" stroke-width="2" opacity="0.8"/>
+  <path d="M38,504 L38,184 C38,116 96,68 180,38 C264,68 322,116 322,184 L322,504 Z"
+        stroke="url(#archGold)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
+  <circle cx="180" cy="22" r="5" fill="#f7e3a3"/>
+</svg>

@@ -1,0 +1,4 @@
+ROYAL WEDDING EXPERIENCE 360 — LICENSES
+=======================================
+- All HTML, CSS, Vanilla JS, Web Audio synthesis, and SVG artwork/portraits are custom-authored for this project with zero paid APIs or external image dependencies.
+- Optional online typography via Google Fonts (Playfair Display, Cinzel, Cormorant Garamond, Noto Serif Devanagari, Noto Serif Oriya) under SIL Open Font License 1.1 (OFL-1.1), with automatic Windows/iOS/Android system font fallbacks offline.

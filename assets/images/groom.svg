@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440">
+  <defs>
+    <radialGradient id="bgG" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1a5743"/>
+      <stop offset="65%" stop-color="#0d3126"/>
+      <stop offset="100%" stop-color="#061913"/>
+    </radialGradient>
+    <linearGradient id="goldG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1be"/>
+      <stop offset="50%" stop-color="#d8ae48"/>
+      <stop offset="100%" stop-color="#8c6218"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="440" fill="url(#bgG)"/>
+  <circle cx="180" cy="175" r="92" fill="#f2d07b" opacity="0.1"/>
+  <!-- Sherwani -->
+  <path d="M84,420 C92,326 132,292 180,292 C228,292 268,326 276,420 Z" fill="#f5ead4" stroke="url(#goldG)" stroke-width="2.6"/>
+  <!-- Royal Stole -->
+  <path d="M124,298 L152,420 L118,420 L102,320 Z" fill="#73122b"/>
+  <!-- Collar & Buttons -->
+  <path d="M156,292 L180,316 L204,292" fill="none" stroke="url(#goldG)" stroke-width="3"/>
+  <circle cx="180" cy="336" r="3.5" fill="url(#goldG)"/>
+  <circle cx="180" cy="358" r="3.5" fill="url(#goldG)"/>
+  <circle cx="180" cy="380" r="3.5" fill="url(#goldG)"/>
+  <!-- Neck -->
+  <rect x="162" y="248" width="36" height="50" rx="14" fill="#deb08e"/>
+  <!-- Face -->
+  <ellipse cx="180" cy="194" rx="45" ry="56" fill="#e5ba98"/>
+  <!-- Royal Pagdi -->
+  <path d="M126,174 C124,116 236,116 234,174 C212,158 148,158 126,174 Z" fill="#8b182e" stroke="url(#goldG)" stroke-width="2.4"/>
+  <path d="M132,156 Q180,136 228,156" fill="none" stroke="url(#goldG)" stroke-width="3"/>
+  <!-- Kalgi -->
+  <path d="M204,132 Q222,102 234,114 Q218,130 208,142 Z" fill="url(#goldG)"/>
+  <circle cx="204" cy="138" r="6" fill="#fff1be"/>
+  <!-- Eyes, Mustache & Smile -->
+  <path d="M156,194 Q164,190 172,194" fill="none" stroke="#2d1914" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M188,194 Q196,190 204,194" fill="none" stroke="#2d1914" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M165,218 Q180,211 195,218" fill="none" stroke="#2d1914" stroke-width="3" stroke-linecap="round"/>
+  <path d="M170,226 Q180,232 190,226" fill="none" stroke="#7d3b32" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

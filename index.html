@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fdf6f0" />
+  <meta name="description" content="AIOSOID" />
+  <title>AIOSOID</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Serif+Oriya:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="lang-en is-locked">
+
+  <!-- FLOATING AMBIENT PETALS & GOLD DUST CANVAS -->
+  <canvas id="petal-canvas" class="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- FLOATING LANGUAGE SWITCHER (TOP RIGHT) -->
+  <div class="floating-lang" role="group" aria-label="Language Selector">
+    <button type="button" class="lang-pill active" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" class="lang-pill" data-lang="hi" aria-pressed="false">हिंदी</button>
+    <button type="button" class="lang-pill" data-lang="or" aria-pressed="false">ଓଡ଼ିଆ</button>
+  </div>
+
+  <!-- FLOATING MUSIC CONTROL (BOTTOM RIGHT — UNMUTED BY DEFAULT) -->
+  <button id="btn-music" class="floating-music active" type="button" aria-label="Toggle Background Music" aria-pressed="true" title="Music">
+    <svg class="music-bars" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="bar-on" d="M9 18V5l12-2v13"/><circle class="bar-on" cx="6" cy="18" r="3"/><circle class="bar-on" cx="18" cy="16" r="3"/>
+      <line class="bar-off" x1="3" y1="3" x2="21" y2="21"/>
+    </svg>
+  </button>
+
+  <!-- ======================================================================
+       STAGE 0 — EXACT VIDEO INTRO: EMBOSSED ENVELOPE -> BOW RIBBON -> GANESHA
+       ====================================================================== -->
+  <div id="envelope-overlay" class="envelope-overlay" role="dialog" aria-modal="true" aria-label="Royal Wedding Envelope">
+    <div class="envelope-scene" id="envelope-scene">
+
+      <!-- Layer 3: Soft Blush-White Ganesha Reveal Screen (00:03.000) -->
+      <div class="ganesha-stage" id="ganesha-stage" aria-hidden="true">
+        <div class="ganesha-medallion" id="ganesha-medallion">
+          <img src="assets/ornaments/ganesha-line.svg" alt="" class="ganesha-svg" />
+        </div>
+      </div>
+
+      <!-- Layer 2: Embossed Blush-Lavender Floral Card + Sheer Organza Bow Ribbon (00:01.000–00:02.500) -->
+      <div class="vellum-card" id="vellum-card" aria-hidden="true">
+        <img src="assets/ornaments/floral-corner.svg" alt="" class="emb-floral tl" />
+        <img src="assets/ornaments/floral-corner.svg" alt="" class="emb-floral tr" />
+        <img src="assets/ornaments/floral-corner.svg" alt="" class="emb-floral bl" />
+        <img src="assets/ornaments/floral-corner.svg" alt="" class="emb-floral br" />
+        <img src="assets/ornaments/embossed-arch.svg" alt="" class="emb-arch" />
+
+        <!-- Parting Sheer Vellum Curtains -->
+        <div class="vellum-curtain left"></div>
+        <div class="vellum-curtain right"></div>
+
+        <!-- Sheer Silk Ribbon & Centered Bow -->
+        <div class="sheer-ribbon" id="sheer-ribbon">
+          <span class="sheer-band left"></span>
+          <span class="sheer-band right"></span>
+          <span class="sheer-bow">
+            <span class="bow-loop left"></span>
+            <span class="bow-loop right"></span>
+            <span class="bow-tail left"></span>
+            <span class="bow-tail right"></span>
+            <span class="bow-knot"></span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Layer 1: Pearlescent Embossed Petal-Textured Envelope + Silver Oval Wax Seal (00:00.000–00:00.500) -->
+      <div class="env-shell" id="env-shell">
+        <div class="env-side env-left"></div>
+        <div class="env-side env-right"></div>
+        <div class="env-bottom"></div>
+
+        <!-- Top Flap carries the Oval Wax Seal upward when opened -->
+        <div class="env-top-flap" id="env-top-flap">
+          <button id="wax-seal-btn" class="wax-seal-btn" type="button" aria-label="Tap the royal seal to open invitation">
+            <span class="seal-glow" aria-hidden="true"></span>
+            <span class="seal-wax">
+              <span class="seal-ring"></span>
+              <span class="seal-letters" data-config="monogram">SJ</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="env-hint" id="env-hint">
+          <p class="env-hint-title" data-i18n="envelope.instruction">Tap the royal seal to open</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN SCROLLABLE INVITATION EXPERIENCE (Matches 00:03–00:35)
+       ====================================================================== -->
+  <main id="invitation-main" class="invitation-main">
+
+    <!-- ==========================================================
+         SECTION 1 — HERO ARCH INVITATION (Matches 00:03–00:06)
+         ========================================================== -->
+    <section id="sec-hero" class="inv-section sec-hero">
+      <img src="assets/ornaments/floral-corner.svg" alt="" class="page-floral top-left" aria-hidden="true" />
+      <img src="assets/ornaments/floral-corner.svg" alt="" class="page-floral top-right" aria-hidden="true" />
+
+      <div class="hero-arch-frame">
+        <div class="hero-arch-backdrop">
+          <img id="hero-bg-photo" src="assets/images/couple-moment.svg" alt="" aria-hidden="true" />
+          <div class="hero-arch-wash"></div>
+        </div>
+
+        <div class="hero-arch-content">
+          <div class="hero-crest">
+            <img src="assets/ornaments/ganesha-line.svg" alt="" class="hero-ganesha-icon" />
+          </div>
+
+          <p class="hero-eyebrow" data-i18n="hero.together">TOGETHER WITH THEIR FAMILIES</p>
+
+          <h1 class="hero-couple-names">
+            <span class="hero-name" id="hero-bride-name" data-couple="bride">Bishnupriya Jena</span>
+            <span class="hero-parents hidden" id="hero-bride-parents"></span>
+            <span class="hero-amp" aria-hidden="true">&amp;</span>
+            <span class="hero-name" id="hero-groom-name" data-couple="groom">Aditya Ranjan Nayak</span>
+            <span class="hero-parents hidden" id="hero-groom-parents"></span>
+          </h1>
+
+          <p class="hero-invite-line" data-i18n="hero.pleasure">
+            request the pleasure of your company at their wedding
+          </p>
+
+          <a href="#sec-save-date" class="hero-scroll-cue" aria-label="Scroll down">
+            <span data-i18n="hero.scroll">SCROLL</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+            <span class="scroll-chevron" aria-hidden="true">⌄</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 2 — PULL TO REVEAL + COUNTDOWN + ADD TO CALENDAR (00:08–00:15)
+         ========================================================== -->
+    <section id="sec-save-date" class="inv-section sec-save-date reveal-on-scroll">
+      <img src="assets/ornaments/floral-corner.svg" alt="" class="page-floral mid-left" aria-hidden="true" />
+      <img src="assets/ornaments/floral-corner.svg" alt="" class="page-floral mid-right" aria-hidden="true" />
+
+      <div class="section-inner">
+        <p class="sec-eyebrow" data-i18n="saveDate.eyebrow">SAVE THE DATE</p>
+        <h2 class="sec-title" data-i18n="saveDate.title">Pull to Reveal</h2>
+
+        <!-- Interactive Pull-to-Reveal Royal Scroll -->
+        <div class="pull-scroll" id="pull-scroll" data-open="false">
+          <!-- Top Gold Rod -->
+          <div class="gold-rod top-rod" aria-hidden="true">
+            <span class="rod-cap left"></span>
+            <span class="rod-bar"></span>
+            <span class="rod-cap right"></span>
+          </div>
+
+          <!-- Unrolling Date Card Window -->
+          <div class="pull-window" id="pull-window">
+            <div class="pull-parchment" id="pull-parchment">
+              <div class="parchment-inner-border">
+                <div class="scroll-crest-mini" data-config="monogram">SJ</div>
+                <p class="date-weekday" data-wedding="weekday">SUNDAY</p>
+                <div class="date-big-num" data-wedding="dayNum">13</div>
+                <p class="date-month-year" data-wedding="monthYear">December 2026</p>
+                <img src="assets/ornaments/lotus-divider.svg" alt="" class="mini-divider" />
+                <p class="date-venue-sub" id="scroll-venue-sub">Odisha, India</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Draggable Gold Rod + Tassel -->
+          <div class="gold-rod bottom-rod" id="pull-handle" role="slider" tabindex="0"
+               aria-label="Pull down to reveal the wedding date" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="rod-cap left"></span>
+            <span class="rod-bar"></span>
+            <span class="rod-cap right"></span>
+
+            <button type="button" class="silk-tassel" id="silk-tassel" aria-label="Pull or tap to reveal date">
+              <span class="tassel-bead"></span>
+              <span class="tassel-threads"></span>
+            </button>
+          </div>
+          <p class="pull-helper" id="pull-helper" data-i18n="saveDate.dragHint">Drag or tap the tassel to reveal</p>
+        </div>
+
+        <!-- Countdown & Add to Calendar (Revealed cleanly right below scroll) -->
+        <div class="date-countdown-block">
+          <p class="see-you-line" id="see-you-line"></p>
+
+          <div class="inline-countdown" id="inline-countdown">
+            <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl" data-i18n="countdown.days">DAYS</span></div>
+            <span class="cd-dot" aria-hidden="true">·</span>
+            <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-lbl" data-i18n="countdown.hours">HRS</span></div>
+            <span class="cd-dot" aria-hidden="true">·</span>
+            <div class="cd-unit"><span class="cd-num" id="cd-minutes">00</span><span class="cd-lbl" data-i18n="countdown.minutes">MIN</span></div>
+            <span class="cd-dot" aria-hidden="true">·</span>
+            <div class="cd-unit"><span class="cd-num" id="cd-seconds">00</span><span class="cd-lbl" data-i18n="countdown.seconds">SEC</span></div>
+          </div>
+
+          <div class="cd-celebration hidden" id="cd-celebration">
+            <p class="cd-cel-title" id="cd-cel-title"></p>
+            <p class="cd-cel-sub" id="cd-cel-sub"></p>
+          </div>
+
+          <div class="cal-pill-row">
+            <button type="button" id="btn-add-cal" class="pill-btn outline">
+              <span class="pill-icon" aria-hidden="true">📅</span>
+              <span data-i18n="calendar.addBtn">ADD TO CALENDAR</span>
+            </button>
+            <a id="btn-google-cal" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn ghost">
+              <span data-i18n="calendar.googleBtn">GOOGLE CALENDAR</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3 — WEDDING FESTIVITIES 3D SWIPEABLE CAROUSEL (00:16–00:26)
+         ========================================================== -->
+    <section id="sec-festivities" class="inv-section sec-festivities reveal-on-scroll">
+      <div class="section-inner wide">
+        <p class="sec-eyebrow" data-i18n="events.eyebrow">SWIPE THROUGH THE CELEBRATIONS</p>
+        <h2 class="sec-title" data-i18n="events.title">Wedding Festivities</h2>
+
+        <div class="carousel-shell" id="events-carousel-shell">
+          <button type="button" class="car-arrow prev" id="events-prev" aria-label="Previous ceremony">‹</button>
+          <div class="coverflow-track" id="events-track" aria-live="polite"></div>
+          <button type="button" class="car-arrow next" id="events-next" aria-label="Next ceremony">›</button>
+        </div>
+
+        <div class="carousel-dots" id="events-dots" role="tablist" aria-label="Ceremonies"></div>
+        <p class="swipe-caption" data-i18n="events.swipeHint">⟨ ⟩ SWIPE TO SEE EVERY FUNCTION</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 4 — MOMENTS / BRIDE & GROOM ARCHED GALLERY (00:28–00:30)
+         ========================================================== -->
+    <section id="sec-moments" class="inv-section sec-moments reveal-on-scroll">
+      <div class="section-inner wide">
+        <p class="sec-eyebrow" data-i18n="moments.eyebrow">MOMENTS</p>
+        <h2 class="sec-title" data-i18n="moments.title">Bride &amp; Groom</h2>
+
+        <div class="carousel-shell" id="moments-carousel-shell">
+          <button type="button" class="car-arrow prev" id="moments-prev" aria-label="Previous photo">‹</button>
+          <div class="arch-carousel-track" id="moments-track" aria-live="polite"></div>
+          <button type="button" class="car-arrow next" id="moments-next" aria-label="Next photo">›</button>
+        </div>
+
+        <div class="carousel-dots" id="moments-dots" role="tablist" aria-label="Couple Moments"></div>
+        <p class="swipe-caption" data-i18n="moments.swipeHint">⟨ ⟩ SWIPE TO SEE MORE</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 5 — HOW TO REACH / ROYAL VENUE REVEAL (00:33–00:35)
+         ========================================================== -->
+    <section id="sec-location" class="inv-section sec-location reveal-on-scroll">
+      <div class="section-inner">
+        <p class="sec-eyebrow" data-i18n="venue.eyebrow">LOCATION</p>
+        <h2 class="sec-title" data-i18n="venue.title">How to Reach</h2>
+
+        <!-- Stylized Illustrated Route Map Card -->
+        <div class="route-map-card" id="route-map-card">
+          <svg class="route-svg" viewBox="0 0 360 190" fill="none" aria-hidden="true">
+            <path d="M-10,55 Q120,45 190,110 T370,135" stroke="#ead8c8" stroke-width="10" stroke-linecap="round"/>
+            <path d="M55,195 Q115,120 185,95 T295,15" stroke="#f0e2d4" stroke-width="6" stroke-linecap="round"/>
+            <path class="route-dash" d="M48,150 C110,148 155,112 205,112 C245,112 268,94 272,72"
+                  stroke="#8b182e" stroke-width="2.4" stroke-dasharray="6 6" stroke-linecap="round"/>
+            <circle cx="48" cy="150" r="5" fill="#c89d3c"/>
+          </svg>
+
+          <div class="route-pin" aria-hidden="true">
+            <span class="pin-ripple"></span>
+            <span class="pin-drop">✦</span>
+          </div>
+
+          <div class="route-card-footer">
+            <span class="route-venue-label" id="map-venue-label">Odisha, India</span>
+            <span class="route-tap-hint" id="map-tap-hint"></span>
+          </div>
+        </div>
+
+        <h3 class="venue-display-name" id="venue-name">Venue Details Coming Soon</h3>
+        <p class="venue-display-address" id="venue-address"></p>
+
+        <div class="venue-btn-row">
+          <a id="btn-directions" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn primary">
+            <span aria-hidden="true">➤</span>
+            <span data-i18n="venue.directionsBtn">GET DIRECTIONS</span>
+          </a>
+          <button type="button" id="btn-copy-address" class="pill-btn outline">
+            <span data-i18n="venue.copyBtn">COPY ADDRESS</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 6 — GRAND FINALE (NO RSVP, NO REPLAY BUTTON)
+         ========================================================== -->
+    <section id="sec-finale" class="inv-section sec-finale reveal-on-scroll">
+      <div class="finale-card">
+        <img src="assets/ornaments/floral-corner.svg" alt="" class="finale-floral tl" aria-hidden="true" />
+        <img src="assets/ornaments/floral-corner.svg" alt="" class="finale-floral br" aria-hidden="true" />
+
+        <p class="finale-kicker" data-i18n="finale.kicker">WITH ETERNAL LOVE &amp; GRATITUDE</p>
+
+        <h2 class="finale-names">
+          <span data-couple="bride">Bishnupriya Jena</span>
+          <span class="finale-amp">&amp;</span>
+          <span data-couple="groom">Aditya Ranjan Nayak</span>
+        </h2>
+
+        <img src="assets/ornaments/lotus-divider.svg" alt="" class="mini-divider" />
+
+        <p class="finale-message" data-i18n="finale.message">
+          Two hearts. One beautiful journey.<br>Your presence will make our celebration unforgettable.
+        </p>
+
+        <p class="finale-meta">
+          <span data-wedding="displayDate">13 December 2026</span> · <span data-wedding="region">Odisha, India</span>
+        </p>
+
+        <div class="finale-actions">
+          <button type="button" id="btn-share" class="pill-btn gold">
+            <span data-i18n="finale.share">SHARE INVITATION</span>
+          </button>
+          <button type="button" id="btn-finale-cal" class="pill-btn light-outline">
+            <span data-i18n="finale.calendar">ADD TO CALENDAR</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- CLASSIC DEFERRED SCRIPTS (100% file:// Windows compatible) -->
+  <script src="config.js" defer></script>
+  <script src="js/translations.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/envelope.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/countdown.js" defer></script>
+  <script src="js/calendar.js" defer></script>
+  <script src="js/carousel.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
